@@ -85,7 +85,7 @@ Route::get('/posts/{postId}/{authorId}', function ($postId, $authorId) use ($pos
 
 //4 uzduotis
 
-Route::get('/posts/')
+//Route::get('/posts/')
 
 
 // 5 uzduotis
