@@ -11,45 +11,32 @@
         @endauth
     </div>
 
-    <div class="overflow-x-auto rounded bg-white shadow">
-        <table class="w-full text-left">
-            <thead class="bg-gray-50 text-sm uppercase text-gray-600">
-                <tr>
-                    <th class="px-4 py-3">{{ __('conferences.fields.title') }}</th>
-                    <th class="px-4 py-3">{{ __('conferences.fields.date') }}</th>
-                    <th class="px-4 py-3">{{ __('conferences.fields.address') }}</th>
-                    <th class="px-4 py-3">{{ __('conferences.fields.participants_count') }}</th>
-                    <th class="px-4 py-3"></th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse ($conferences as $conference)
-                    <tr class="border-t">
-                        <td class="px-4 py-3 font-medium">{{ $conference->title }}</td>
-                        <td class="px-4 py-3">{{ $conference->date->format('Y-m-d') }}</td>
-                        <td class="px-4 py-3">{{ $conference->address }}</td>
-                        <td class="px-4 py-3">{{ $conference->participants_count }}</td>
-                        <td class="px-4 py-3">
-                            <div class="flex justify-end gap-2">
-                                <a href="{{ route('conferences.show', $conference) }}" class="btn btn-secondary">{{ __('conferences.buttons.show') }}</a>
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        @forelse ($conferences as $conference)
+            <div class="flex flex-col rounded bg-white p-4 shadow">
+                <h2 class="mb-2 text-lg font-semibold">{{ $conference->title }}</h2>
 
-                                @auth
-                                    <a href="{{ route('conferences.edit', $conference) }}" class="btn btn-warning">{{ __('conferences.buttons.edit') }}</a>
-                                    <button type="button" class="btn btn-danger js-delete-button"
-                                            data-action="{{ route('conferences.destroy', $conference) }}">
-                                        {{ __('conferences.buttons.delete') }}
-                                    </button>
-                                @endauth
-                            </div>
-                        </td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="5" class="px-4 py-6 text-center text-gray-500">{{ __('conferences.empty') }}</td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
+                <p class="text-sm"><span class="font-medium">{{ __('conferences.fields.date') }}:</span> {{ $conference->date->format('Y-m-d') }}</p>
+                <p class="text-sm"><span class="font-medium">{{ __('conferences.fields.address') }}:</span> {{ $conference->address }}</p>
+                <p class="text-sm"><span class="font-medium">{{ __('conferences.fields.participants_count') }}:</span> {{ $conference->participants_count }}</p>
+
+                <p class="mt-2 mb-4 line-clamp-3 text-sm text-gray-600">{{ $conference->description }}</p>
+
+                <div class="mt-auto flex gap-2">
+                    <a href="{{ route('conferences.show', $conference) }}" class="btn btn-secondary">{{ __('conferences.buttons.show') }}</a>
+
+                    @auth
+                        <a href="{{ route('conferences.edit', $conference) }}" class="btn btn-warning">{{ __('conferences.buttons.edit') }}</a>
+                        <button type="button" class="btn btn-danger js-delete-button"
+                                data-action="{{ route('conferences.destroy', $conference) }}">
+                            {{ __('conferences.buttons.delete') }}
+                        </button>
+                    @endauth
+                </div>
+            </div>
+        @empty
+            <p class="text-gray-500">{{ __('conferences.empty') }}</p>
+        @endforelse
     </div>
 
     @auth

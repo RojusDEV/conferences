@@ -6,8 +6,8 @@
     <title>@yield('title', __('app.name'))</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-gray-100 text-gray-800">
-    <nav class="bg-blue-800 text-white">
+<body class="min-h-screen bg-sage-50 text-gray-800">
+    <nav class="bg-sage-400 text-sage-900">
         <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
             <a href="{{ route('conferences.index') }}" class="text-lg font-semibold">{{ __('app.name') }}</a>
 
@@ -25,7 +25,7 @@
 
     <main class="mx-auto max-w-5xl px-4 py-6">
         @if (session('status'))
-            <div class="mb-4 rounded bg-green-100 px-4 py-3 text-green-800">{{ session('status') }}</div>
+            <div class="mb-4 rounded border border-sage-200 bg-sage-100 px-4 py-3 text-sage-800">{{ session('status') }}</div>
         @endif
 
         @yield('content')
