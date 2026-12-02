@@ -23,13 +23,13 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.js-delete-button').forEach((button) => {
         button.addEventListener('click', () => {
             deleteForm.action = button.dataset.action;
-            modal.classList.remove('hidden');
+            modal.classList.replace('hidden', 'flex');
         });
     });
 
     document.querySelectorAll('.js-modal-close').forEach((button) => {
         button.addEventListener('click', () => {
-            modal.classList.add('hidden');
+            modal.classList.replace('flex', 'hidden');
         });
     });
 });
